@@ -115,17 +115,20 @@ description: >-
 ## 6. 애니메이션 제작 원칙 (요약)
 
 - **원본 보존**: 원본 도트 격자는 수정하지 않고 파츠/리그/모션 데이터만 반복 수정합니다.
+- **원본 시안 없는 억지 도형 작화 금지 (Fail-Fast)**: 사용자 제공 원본 이미지가 없고 외부 이미지 생성 도구도 실패한 경우, 타원·다각형·선분 등 절차적 기하 도형 코드로 캐릭터 픽셀아트를 임의 대체 생성하지 않고 즉시 중단합니다.
+- **요청 범위 준수**: 사용자가 요청한 클립만 제작하며, 요청받지 않은 추가 모션 클립(예: 공격만 요청했는데 대기 모션 추가)을 임의로 덧붙이지 않습니다.
 - **관절 결합 유지**: 머리와 몸통 등 연결된 상체 파츠는 시맨틱 그룹(`@upper`)으로 묶어 함께 이동하고, 분리 틈을 만들지 않습니다.
 - **애니메이션 11대 원칙 적용**: Squash & Stretch, Anticipation, Follow Through, Overlapping Action, Timing & Spacing, Arcs, Exaggeration, Slow In & Slow Out, Pose to Pose, Smear Frames, Part Swap/Redraw를 체형과 해상도에 맞춰 절제 있게 적용합니다.
 - **모션-이미지 분리**: 캐릭터 이름이나 게임 전투 상태에 종속된 로직을 엔진에 하드코딩하지 않습니다.
 
 ## 7. 오류 발생 시 대응 방법
 
+- **원본 이미지 부재 / 이미지 생성 모델 실패 (예: `HTTP 503`, 쿼터 초과, 생성 실패)**: 절차적 도형 코드(`fillEllipse`/`fillPoly` 등)로 어설픈 대체 스프라이트를 강행하지 말고 **즉시 작업을 중단(Stop)**합니다. 오류 원인을 그대로 보고한 뒤 사용자에게 원본 PNG 시안 제공, 재시도, 또는 작업 보류 여부를 확인합니다.
 - **`DETACHED_FRAGMENT` (덩어리 수 증가)**: 리포트의 `smallestComponent.samplePixel` 좌표를 확인하고, 해당 외곽선 픽셀을 감싸는 파츠로 `part-rules.json` 상단 예외 규칙을 추가합니다.
 - **`FRAME_BORDER_TOUCH` (프레임 잘림 위험)**: `project.json`의 `render.padding`(left/right/top/bottom)을 여유 있게 늘립니다.
 - **`DUPLICATE_CONSECUTIVE_FRAME` / `LOOP_DUPLICATE_BOUNDARY`**: 인접하거나 루프 양 끝에 중복된 키포즈를 제거하고 위상 차이를 부여합니다.
 - **`NO_TRANSPARENCY`**: 입력 이미지에 단색 배경이 남아 있으므로 배경 제거 후 다시 분석합니다.
-- **격자 복원 결과 뭉개짐**: `gridCandidates`의 다른 `cellSize`를 시험하고, 격자가 불규칙하면 억지 복원 대신 목표 해상도 격자로 직접 작성합니다.
+- **격자 복원 결과 뭉개짐**: `gridCandidates`의 다른 `cellSize`를 시험하고, 격자가 불규칙하면 억지 복원을 멈춘 뒤 사용자에게 더 선명한 시안을 요청하거나 참조 시안을 바탕으로 정밀 보정합니다(시안 없이 절차적 도형 코드로 대체 금지).
 - **회전한 가는 선 끊김**: `render.subpixelSamples`가 `4` 이상인지, `majorityThreshold`가 `0.3` 부근인지 확인하고 회전 각도를 30° 이내로 완화합니다.
 
 ## 8. 결과물 검수 기준
