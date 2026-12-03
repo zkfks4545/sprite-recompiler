@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "template-motion-idle",
+  "clips": [
+    {
+      "name": "idle",
+      "label": "Idle (Breathe)",
+      "loop": true,
+      "defaultFrameMs": 210,
+      "principles": ["timing-and-spacing", "overlapping-action"],
+      "frames": [
+        { "parts": { "@upper": { "dy": 0 } } },
+        { "parts": { "@upper": { "dy": 0 } } },
+        { "parts": { "@upper": { "dy": 1 } } },
+        { "parts": { "@upper": { "dy": 1 } } }
+      ]
+    }
+  ]
+}

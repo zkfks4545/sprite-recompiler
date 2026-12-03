@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprite Recompiler — Preview Workbench</title>
+  <link rel="stylesheet" href="/preview.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1 id="title">Sprite Recompiler Preview</h1>
+        <p class="subtitle" id="subtitle">Loading bundle...</p>
+      </div>
+      <div class="badges" id="badges"></div>
+    </header>
+
+    <section class="toolbar">
+      <div class="group">
+        <span class="label">Clip</span>
+        <div id="clip-tabs" class="btn-row"></div>
+      </div>
+      <div class="sep"></div>
+      <div class="group">
+        <button id="btn-play" type="button" class="primary">Pause</button>
+        <button id="btn-prev" type="button">◀ Prev</button>
+        <button id="btn-next" type="button">Next ▶</button>
+        <span id="frame-counter" class="mono">0 / 0</span>
+      </div>
+      <div class="sep"></div>
+      <div class="group">
+        <span class="label">Speed</span>
+        <select id="speed-select">
+          <option value="0.25">0.25x</option>
+          <option value="0.5">0.5x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
+        </select>
+        <span class="label">Zoom</span>
+        <select id="zoom-select">
+          <option value="1">1x</option>
+          <option value="2">2x</option>
+          <option value="4">4x</option>
+          <option value="6" selected>6x</option>
+          <option value="8">8x</option>
+          <option value="12">12x</option>
+        </select>
+      </div>
+      <div class="sep"></div>
+      <div class="group toggles">
+        <label><input type="checkbox" id="chk-bounds" checked /> Part Bounds</label>
+        <label><input type="checkbox" id="chk-pivots" checked /> Pivots</label>
+        <label><input type="checkbox" id="chk-anchor" checked /> Anchor &amp; Baseline</label>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="panel stage-panel">
+        <div class="panel-head">
+          <h2>Animation Stage</h2>
+          <span id="frame-meta" class="mono muted"></span>
+        </div>
+        <div class="stage-row">
+          <div class="stage checker">
+            <canvas id="stage-canvas"></canvas>
+          </div>
+          <div class="mini-stage">
+            <div class="stage checker">
+              <canvas id="actual-canvas"></canvas>
+            </div>
+            <div class="muted small">1x / Display Scale</div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section class="panel parts-panel">
+        <div class="panel-head">
+          <h2>Decompiled Parts &amp; Pivots</h2>
+          <button id="btn-clear-part" type="button">Show All</button>
+        </div>
+        <div class="part-views">
+          <figure>
+            <div class="stage checker"><canvas id="source-canvas"></canvas></div>
+            <figcaption>Source + Overlays</figcaption>
+          </figure>
+          <figure>
+            <div class="stage checker"><canvas id="partmap-canvas"></canvas></div>
+            <figcaption>Part Map</figcaption>
+          </figure>
+        </div>
+        <div id="part-list" class="part-list"></div>
+      </section>
+
+      <section class="panel sheet-panel">
+        <div class="panel-head">
+          <h2>Sprite Sheet &amp; GIF Previews</h2>
+          <span id="sheet-meta" class="mono muted"></span>
+        </div>
+        <div class="sheet-scroll checker">
+          <img id="sheet-img" alt="Sprite sheet" />
+        </div>
+        <div id="gif-row" class="gif-row"></div>
+      </section>
+
+      <section class="panel validation-panel">
+        <div class="panel-head">
+          <h2>Quality Validation Report</h2>
+          <div id="validation-badges" class="badges"></div>
+        </div>
+        <p id="visual-note" class="notice"></p>
+        <ul id="check-list" class="check-list"></ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/preview.js"></script>
+</body>
+</html>

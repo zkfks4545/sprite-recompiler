@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "knight-biped",
+  "label": "Sentinel Knight (High-Craft Biped Example)",
+  "source": "./source.json",
+  "partRules": "./part-rules.json",
+  "rig": "./rig.json",
+  "motion": "./motion.json",
+  "render": {
+    "schemaVersion": "0.1.0",
+    "renderer": "pixel",
+    "padding": { "left": 42, "right": 18, "top": 24, "bottom": 8 },
+    "flipX": false,
+    "subpixelSamples": 4,
+    "majorityThreshold": 0.3,
+    "displayScale": 0.5,
+    "gifScale": 3,
+    "sheetLayout": "horizontal-strip"
+  }
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 215" role="img" aria-label="4-Frame Half-Side Walk Cycle Diagram">
+  <rect x="1" y="1" width="758" height="213" rx="12" fill="#191422" stroke="#3d3154" stroke-width="2"/>
+  <text x="20" y="28" fill="#f2ecfa" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Half-Side 4-Frame Shear Walk Cycle (반측면 다리 교차 4프레임)</text>
+  <!-- Legend -->
+  <rect x="460" y="17" width="11" height="11" rx="2" fill="#8b63ff"/>
+  <text x="477" y="27" fill="#c7bdd6" font-family="system-ui, sans-serif" font-size="12">Front Leg (Top)</text>
+  <rect x="595" y="17" width="11" height="11" rx="2" fill="#e6a92e"/>
+  <text x="612" y="27" fill="#c7bdd6" font-family="system-ui, sans-serif" font-size="12">Back Leg (Half-Cycle)</text>
+
+  <!-- F1 Contact -->
+  <g transform="translate(20, 44)">
+    <rect width="168" height="150" rx="8" fill="#231c2e" stroke="#3b2f52"/>
+    <text x="12" y="20" fill="#b591ff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">F1 · CONTACT</text>
+    <g transform="translate(24, 24)">
+      <line x1="4" y1="92" x2="116" y2="92" stroke="#6c5c88" stroke-width="2"/>
+      <rect x="44" y="14" width="32" height="22" rx="4" fill="#3a2f52" stroke="#a693c9" stroke-width="1.5"/>
+      <line x1="71" y1="35" x2="90" y2="88" stroke="#e6a92e" stroke-width="8" stroke-linecap="square"/>
+      <rect x="81" y="86" width="14" height="6" fill="#e6a92e"/>
+      <line x1="49" y1="35" x2="30" y2="88" stroke="#8b63ff" stroke-width="8" stroke-linecap="square"/>
+      <rect x="21" y="86" width="14" height="6" fill="#8b63ff"/>
+    </g>
+    <text x="12" y="138" fill="#c7bdd6" font-family="system-ui, sans-serif" font-size="11">Front −s · Back +s · dy +1</text>
+  </g>
+
+  <!-- F2 Passing -->
+  <g transform="translate(204, 44)">
+    <rect width="168" height="150" rx="8" fill="#231c2e" stroke="#3b2f52"/>
+    <text x="12" y="20" fill="#b591ff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">F2 · PASSING</text>
+    <g transform="translate(24, 24)">
+      <line x1="4" y1="92" x2="116" y2="92" stroke="#6c5c88" stroke-width="2"/>
+      <rect x="44" y="7" width="32" height="22" rx="4" fill="#3a2f52" stroke="#a693c9" stroke-width="1.5"/>
+      <line x1="63" y1="28" x2="68" y2="80" stroke="#e6a92e" stroke-width="8" stroke-linecap="square"/>
+      <rect x="59" y="78" width="14" height="6" fill="#e6a92e"/>
+      <line x1="57" y1="28" x2="52" y2="88" stroke="#8b63ff" stroke-width="8" stroke-linecap="square"/>
+      <rect x="43" y="86" width="14" height="6" fill="#8b63ff"/>
+    </g>
+    <text x="12" y="138" fill="#c7bdd6" font-family="system-ui, sans-serif" font-size="11">Center · Back Lift +1 · dy 0</text>
+  </g>
+
+  <!-- F3 Opposite Contact -->
+  <g transform="translate(388, 44)">
+    <rect width="168" height="150" rx="8" fill="#231c2e" stroke="#3b2f52"/>
+    <text x="12" y="20" fill="#b591ff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">F3 · OPP. CONTACT</text>
+    <g transform="translate(24, 24)">
+      <line x1="4" y1="92" x2="116" y2="92" stroke="#6c5c88" stroke-width="2"/>
+      <rect x="44" y="14" width="32" height="22" rx="4" fill="#3a2f52" stroke="#a693c9" stroke-width="1.5"/>
+      <line x1="54" y1="35" x2="42" y2="88" stroke="#e6a92e" stroke-width="8" stroke-linecap="square"/>
+      <rect x="33" y="86" width="14" height="6" fill="#e6a92e"/>
+      <line x1="66" y1="35" x2="78" y2="88" stroke="#8b63ff" stroke-width="8" stroke-linecap="square"/>
+      <rect x="69" y="86" width="14" height="6" fill="#8b63ff"/>
+    </g>
+    <text x="12" y="138" fill="#c7bdd6" font-family="system-ui, sans-serif" font-size="11">Front +s · Back −s · dy +1</text>
+  </g>
+
+  <!-- F4 Passing -->
+  <g transform="translate(572, 44)">
+    <rect width="168" height="150" rx="8" fill="#231c2e" stroke="#3b2f52"/>
+    <text x="12" y="20" fill="#b591ff" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">F4 · PASSING</text>
+    <g transform="translate(24, 24)">
+      <line x1="4" y1="92" x2="116" y2="92" stroke="#6c5c88" stroke-width="2"/>
+      <rect x="44" y="7" width="32" height="22" rx="4" fill="#3a2f52" stroke="#a693c9" stroke-width="1.5"/>
+      <line x1="63" y1="28" x2="68" y2="88" stroke="#e6a92e" stroke-width="8" stroke-linecap="square"/>
+      <rect x="59" y="86" width="14" height="6" fill="#e6a92e"/>
+      <line x1="57" y1="28" x2="52" y2="80" stroke="#8b63ff" stroke-width="8" stroke-linecap="square"/>
+      <rect x="43" y="78" width="14" height="6" fill="#8b63ff"/>
+    </g>
+    <text x="12" y="138" fill="#c7bdd6" font-family="system-ui, sans-serif" font-size="11">Center · Front Lift +1 · dy 0</text>
+  </g>
+</svg>

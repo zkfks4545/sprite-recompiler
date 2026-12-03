@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "knight-biped-motions",
+  "clips": [
+    {
+      "name": "idle",
+      "label": "Idle",
+      "loop": true,
+      "defaultFrameMs": 210,
+      "principles": ["timing-and-spacing", "overlapping-action"],
+      "frames": [
+        { "parts": { "@upper": { "dy": 0 } } },
+        { "parts": { "@upper": { "dy": 1 }, "plume": { "rot": 4 }, "cloak": { "rot": -4 }, "weapon": { "rot": 2 }, "armBack": { "rot": -2 } } },
+        { "parts": { "@upper": { "dy": 2 }, "plume": { "rot": 8 }, "cloak": { "rot": -8 }, "weapon": { "rot": 4 }, "armBack": { "rot": -4 } } },
+        { "parts": { "@upper": { "dy": 1 }, "plume": { "rot": 3 }, "cloak": { "rot": -3 }, "weapon": { "rot": 2 }, "armBack": { "rot": -2 } } }
+      ]
+    },
+    {
+      "name": "walk",
+      "label": "Walk",
+      "loop": true,
+      "defaultFrameMs": 155,
+      "principles": ["timing-and-spacing", "overlapping-action"],
+      "frames": [
+        {
+          "events": ["footstep"],
+          "parts": { "@upper": { "dy": 2 }, "plume": { "rot": 6 }, "cloak": { "rot": -8 }, "weapon": { "rot": -5 }, "armBack": { "rot": 10 } },
+          "stride": { "front": { "foot": -2, "lift": 0 }, "back": { "foot": 2, "lift": 0 } }
+        },
+        {
+          "parts": { "@upper": { "dy": 0 }, "plume": { "rot": 11 }, "cloak": { "rot": -13 }, "weapon": { "rot": 0 }, "armBack": { "rot": 0 } },
+          "stride": { "front": { "foot": 4, "lift": 0 }, "back": { "foot": -4, "lift": 2 } }
+        },
+        {
+          "events": ["footstep"],
+          "parts": { "@upper": { "dy": 2 }, "plume": { "rot": 4 }, "cloak": { "rot": -6 }, "weapon": { "rot": 6 }, "armBack": { "rot": -10 } },
+          "stride": { "front": { "foot": 10, "lift": 0 }, "back": { "foot": -10, "lift": 0 } }
+        },
+        {
+          "parts": { "@upper": { "dy": 0 }, "plume": { "rot": 10 }, "cloak": { "rot": -11 }, "weapon": { "rot": 0 }, "armBack": { "rot": 0 } },
+          "stride": { "front": { "foot": 4, "lift": 2 }, "back": { "foot": -4, "lift": 0 } }
+        }
+      ]
+    },
+    {
+      "name": "attack",
+      "label": "Heavy Overhead Cleave",
+      "loop": false,
+      "defaultFrameMs": 95,
+      "principles": ["anticipation", "arcs", "exaggeration", "smear-frames", "follow-through", "timing-and-spacing"],
+      "frames": [
+        {
+          "durationMs": 115,
+          "events": ["windup"],
+          "parts": {
+            "@upper": { "dx": 4, "dy": 1 },
+            "head": { "rot": 3 },
+            "weapon": { "dx": 5, "dy": -2, "rot": 34 },
+            "plume": { "rot": -6 },
+            "cloak": { "rot": 7 },
+            "armBack": { "rot": -10 }
+          },
+          "stride": { "front": { "foot": 3, "lift": 0 }, "back": { "foot": 2, "lift": 0 } }
+        },
+        {
+          "durationMs": 135,
+          "parts": {
+            "@upper": { "dx": 6, "dy": 2 },
+            "head": { "rot": 6 },
+            "weapon": { "dx": 8, "dy": -7, "rot": 62 },
+            "plume": { "rot": -12 },
+            "cloak": { "rot": 12 },
+            "armBack": { "rot": -18 }
+          },
+          "stride": { "front": { "foot": 5, "lift": 0 }, "back": { "foot": 3, "lift": 0 } },
+          "vfx": [
+            { "type": "burst", "cx": 46, "cy": 12, "radius": 7, "rays": 8, "color": "#5ce1ff", "coreColor": "#ffffff", "layer": "front" }
+          ]
+        },
+        {
+          "durationMs": 65,
+          "events": ["impact"],
+          "parts": {
+            "@upper": { "dx": -10, "dy": 4 },
+            "head": { "rot": -6 },
+            "body": { "sx": 1.05, "sy": 0.96 },
+            "weapon": { "dx": -12, "dy": 7, "rot": -66, "sx": 1.08, "sy": 1.04 },
+            "plume": { "rot": 18 },
+            "cloak": { "rot": -20 },
+            "armBack": { "rot": 24 }
+          },
+          "stride": { "front": { "foot": -10, "lift": 0 }, "back": { "foot": 8, "lift": 0 } },
+          "vfx": [
+            {
+              "type": "slashArc",
+              "cx": 22,
+              "cy": 50,
+              "radiusX": 48,
+              "radiusY": 44,
+              "startDeg": -95,
+              "endDeg": -242,
+              "thickness": 11,
+              "color": "#38c6ff",
+              "highlightColor": "#f0fcff",
+              "outlineColor": "#14041f",
+              "layer": "front"
+            },
+            {
+              "type": "speedLines",
+              "color": "#a8ecff",
+              "layer": "behind",
+              "lines": [
+                { "x0": 68, "y0": 26, "x1": 90, "y1": 24 },
+                { "x0": 74, "y0": 44, "x1": 96, "y1": 43 },
+                { "x0": 70, "y0": 62, "x1": 92, "y1": 62 }
+              ]
+            }
+          ]
+        },
+        {
+          "durationMs": 85,
+          "parts": {
+            "@upper": { "dx": -11, "dy": 5 },
+            "head": { "rot": -8 },
+            "weapon": { "dx": -13, "dy": 10, "rot": -88 },
+            "plume": { "rot": 22 },
+            "cloak": { "rot": -25 },
+            "armBack": { "rot": 28 }
+          },
+          "stride": { "front": { "foot": -11, "lift": 0 }, "back": { "foot": 9, "lift": 0 } },
+          "vfx": [
+            {
+              "type": "slashArc",
+              "cx": 20,
+              "cy": 49,
+              "radiusX": 48,
+              "radiusY": 40,
+              "startDeg": -145,
+              "endDeg": -254,
+              "thickness": 6,
+              "color": "#7be4ff",
+              "highlightColor": "#ffffff",
+              "outlineColor": "#14041f",
+              "layer": "front"
+            },
+            { "type": "burst", "cx": -16, "cy": 72, "radius": 8, "rays": 8, "color": "#ffd257", "coreColor": "#ffffff", "layer": "front" }
+          ]
+        },
+        {
+          "durationMs": 95,
+          "parts": {
+            "@upper": { "dx": -6, "dy": 2 },
+            "head": { "rot": -3 },
+            "weapon": { "dx": -6, "dy": 4, "rot": -46 },
+            "plume": { "rot": 10 },
+            "cloak": { "rot": -13 },
+            "armBack": { "rot": 12 }
+          },
+          "stride": { "front": { "foot": -5, "lift": 0 }, "back": { "foot": 4, "lift": 0 } }
+        },
+        {
+          "durationMs": 110,
+          "events": ["recover"],
+          "parts": {
+            "@upper": { "dx": -2, "dy": 1 },
+            "weapon": { "dx": -2, "dy": 1, "rot": -14 },
+            "plume": { "rot": 4 },
+            "cloak": { "rot": -5 },
+            "armBack": { "rot": 4 }
+          },
+          "stride": { "front": { "foot": -1, "lift": 0 }, "back": { "foot": 1, "lift": 0 } }
+        }
+      ]
+    }
+  ]
+}

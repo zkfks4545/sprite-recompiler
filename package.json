@@ -1,0 +1,37 @@
+{
+  "name": "sprite-recompiler",
+  "version": "0.1.0",
+  "description": "Engine-agnostic 2D sprite decompilation, rigging, procedural animation, validation, and export pipeline packaged as a standalone Agent Skill.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "sprite-recompiler": "./scripts/cli.ts"
+  },
+  "exports": {
+    ".": "./engine/index.ts"
+  },
+  "scripts": {
+    "cli": "node scripts/cli.ts",
+    "preview": "node scripts/serve-preview.ts",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "docs:media": "node scripts/generate-readme-media.ts",
+    "examples:build": "node scripts/cli.ts pipeline examples/knight-biped/project.json --out examples/knight-biped/dist && node scripts/cli.ts pipeline examples/jelly-blob/project.json --out examples/jelly-blob/dist && node scripts/cli.ts pipeline examples/robo-hound/project.json --out examples/robo-hound/dist"
+  },
+  "keywords": [
+    "agent-skill",
+    "sprite",
+    "pixel-art",
+    "2d-animation",
+    "rigging",
+    "spritesheet",
+    "gif"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22.15.0"
+  }
+}

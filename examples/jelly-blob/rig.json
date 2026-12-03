@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "jelly-blob",
+  "label": "Emerald Jelly Blob",
+  "archetype": "amorphous",
+  "anchor": [10, 14],
+  "layerOrder": ["body", "face"],
+  "parts": {
+    "body": { "id": "body", "label": "Jelly Body", "pivot": [9.5, 14], "groups": ["core"] },
+    "face": { "id": "face", "label": "Eyes & Gloss", "pivot": [9.5, 14], "groups": ["overlay"] }
+  },
+  "connections": [
+    { "fromPart": "body", "toPart": "face", "joint": [9.5, 7], "type": "socket" }
+  ]
+}

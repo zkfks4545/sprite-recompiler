@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "knight-biped",
+  "defaultPart": "body",
+  "parts": [
+    { "id": "plume", "label": "Helmet Plume", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "cloak", "label": "Crimson Cloak", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "legBack", "label": "Back Leg", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "legFront", "label": "Front Leg", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "body", "label": "Armored Torso", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "armBack", "label": "Back Arm", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "head", "label": "Horned Helmet", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "weapon", "label": "Broadsword & Hand", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 }
+  ],
+  "rules": [
+    {
+      "part": "weapon",
+      "comment": "Upper broadsword blade (excluding left helmet horn)",
+      "match": { "type": "rect", "xMin": 0, "xMax": 24, "yMin": 16, "yMax": 45 }
+    },
+    {
+      "part": "weapon",
+      "comment": "Lower broadsword blade, crossguard, and gripping gauntlet",
+      "match": { "type": "rect", "xMin": 0, "xMax": 27, "yMin": 46, "yMax": 66 }
+    },
+    {
+      "part": "weapon",
+      "comment": "Lower-right tip of sword pommel",
+      "match": { "type": "rect", "xMin": 24, "xMax": 29, "yMin": 58, "yMax": 66 }
+    },
+    {
+      "part": "plume",
+      "comment": "Top crimson crest above helmet",
+      "match": { "type": "rect", "xMin": 39, "xMax": 64, "yMin": 0, "yMax": 10 },
+      "exclude": [{ "type": "rect", "xMin": 54, "xMax": 61, "yMin": 4, "yMax": 10 }]
+    },
+    {
+      "part": "plume",
+      "comment": "Trailing crimson plume behind right horn",
+      "match": { "type": "rect", "xMin": 61, "xMax": 80, "yMin": 6, "yMax": 24 }
+    },
+    {
+      "part": "head",
+      "comment": "Horned steel helmet and glowing visor",
+      "match": { "type": "rect", "xMin": 25, "xMax": 62, "yMin": 3, "yMax": 41 }
+    },
+    {
+      "part": "cloak",
+      "comment": "Upper trailing cloak behind right shoulder",
+      "match": { "type": "rect", "xMin": 65, "yMin": 44, "yMax": 82 }
+    },
+    {
+      "part": "cloak",
+      "comment": "Lower cape sweeping behind back arm and legs",
+      "match": { "type": "rect", "xMin": 60, "yMin": 65, "yMax": 82 }
+    },
+    {
+      "part": "armBack",
+      "comment": "Right-side armored pauldron, forearm, and fist",
+      "match": { "type": "rect", "xMin": 54, "xMax": 65, "yMin": 38, "yMax": 66 }
+    },
+    {
+      "part": "legFront",
+      "comment": "Front (screen-left) armored leg and boot",
+      "match": { "type": "rect", "xMin": 28, "xMax": 45, "yMin": 69, "yMax": 86 }
+    },
+    {
+      "part": "legBack",
+      "comment": "Back (screen-right) armored leg and boot",
+      "match": { "type": "rect", "xMin": 48, "xMax": 61, "yMin": 69, "yMax": 86 }
+    },
+    {
+      "part": "body",
+      "comment": "Default chestplate, belt, tassets, and sword arm shoulder",
+      "match": { "type": "all" }
+    }
+  ],
+  "extendHidden": {
+    "depth": 5,
+    "outline": "palette:0"
+  }
+}

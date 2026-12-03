@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "robo-hound",
+  "defaultPart": "body",
+  "parts": [
+    { "id": "tail", "label": "Energy Tail", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "legBackFar", "label": "Back Far Leg", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "legFrontFar", "label": "Front Far Leg", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "body", "label": "Armored Chassis", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "legBackNear", "label": "Back Near Leg", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "legFrontNear", "label": "Front Near Leg", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "head", "label": "Head & Visor", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 }
+  ],
+  "rules": [
+    {
+      "part": "tail",
+      "comment": "Curved metallic tail with glowing orange tip on right",
+      "match": { "type": "rect", "xMin": 62, "yMin": 0, "yMax": 30 }
+    },
+    {
+      "part": "head",
+      "comment": "Ears, visor, muzzle, and upper armored collar",
+      "match": { "type": "rect", "xMin": 0, "xMax": 31, "yMin": 0, "yMax": 21 }
+    },
+    {
+      "part": "head",
+      "comment": "Lower jaw and chin",
+      "match": { "type": "rect", "xMin": 0, "xMax": 24, "yMin": 22, "yMax": 25 }
+    },
+    {
+      "part": "legFrontFar",
+      "comment": "Front far leg (screen-left)",
+      "match": { "type": "rect", "xMin": 6, "xMax": 26, "yMin": 43, "yMax": 69 }
+    },
+    {
+      "part": "legFrontNear",
+      "comment": "Front near leg",
+      "match": { "type": "rect", "xMin": 27, "xMax": 43, "yMin": 42, "yMax": 69 }
+    },
+    {
+      "part": "legBackFar",
+      "comment": "Back far leg",
+      "match": { "type": "rect", "xMin": 44, "xMax": 58, "yMin": 41, "yMax": 69 }
+    },
+    {
+      "part": "legBackNear",
+      "comment": "Back near leg (screen-right)",
+      "match": { "type": "rect", "xMin": 59, "xMax": 78, "yMin": 41, "yMax": 69 }
+    },
+    {
+      "part": "body",
+      "comment": "Default armored torso chassis and flank core",
+      "match": { "type": "all" }
+    }
+  ],
+  "extendHidden": {
+    "depth": 6,
+    "outline": "palette:0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "robo-hound",
+  "label": "Mecha Hound",
+  "archetype": "quadruped",
+  "anchor": [40, 67],
+  "layerOrder": ["tail", "legBackFar", "legFrontFar", "legBackNear", "legFrontNear", "body", "head"],
+  "parts": {
+    "tail": { "id": "tail", "label": "Energy Tail", "pivot": [62, 25], "groups": ["upper"] },
+    "legBackFar": { "id": "legBackFar", "label": "Back Far Leg", "pivot": [50, 41], "groups": ["legs"] },
+    "legFrontFar": { "id": "legFrontFar", "label": "Front Far Leg", "pivot": [22, 43], "groups": ["legs"] },
+    "body": { "id": "body", "label": "Armored Chassis", "pivot": [41, 31], "groups": ["upper"] },
+    "legBackNear": { "id": "legBackNear", "label": "Back Near Leg", "pivot": [63, 41], "groups": ["legs"] },
+    "legFrontNear": { "id": "legFrontNear", "label": "Front Near Leg", "pivot": [35, 42], "groups": ["legs"] },
+    "head": { "id": "head", "label": "Head & Visor", "pivot": [22, 22], "groups": ["upper"] }
+  },
+  "connections": [
+    { "fromPart": "body", "toPart": "head", "joint": [22, 22], "type": "hinge" },
+    { "fromPart": "body", "toPart": "tail", "joint": [62, 25], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legFrontFar", "joint": [22, 43], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legFrontNear", "joint": [35, 42], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legBackFar", "joint": [50, 41], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legBackNear", "joint": [63, 41], "type": "hinge" }
+  ],
+  "attachments": {
+    "visor": { "part": "head", "point": [11, 13] }
+  }
+}

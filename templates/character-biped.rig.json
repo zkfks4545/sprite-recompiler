@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "template-biped",
+  "label": "Biped Character Rig Template",
+  "archetype": "biped",
+  "anchor": [16, 31],
+  "layerOrder": ["backAccessory", "legBack", "legFront", "body", "head", "weapon"],
+  "parts": {
+    "backAccessory": { "id": "backAccessory", "label": "Cloak / Wing / Tail", "pivot": [20, 18], "groups": ["upper"] },
+    "legBack": { "id": "legBack", "label": "Back Leg", "pivot": [18, 24], "groups": ["legs"] },
+    "legFront": { "id": "legFront", "label": "Front Leg", "pivot": [14, 24], "groups": ["legs"] },
+    "body": { "id": "body", "label": "Torso", "pivot": [16, 20], "groups": ["upper"] },
+    "head": { "id": "head", "label": "Head", "pivot": [16, 14], "groups": ["upper"] },
+    "weapon": {
+      "id": "weapon",
+      "label": "Weapon / Hand",
+      "pivot": [10, 20],
+      "groups": ["upper"],
+      "constraints": { "minRot": -45, "maxRot": 45 }
+    }
+  },
+  "connections": [
+    { "fromPart": "body", "toPart": "head", "joint": [16, 14], "type": "hinge" },
+    { "fromPart": "body", "toPart": "weapon", "joint": [10, 20], "type": "hinge" },
+    { "fromPart": "body", "toPart": "backAccessory", "joint": [20, 18], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legFront", "joint": [14, 24], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legBack", "joint": [18, 24], "type": "hinge" }
+  ],
+  "shearLegs": {
+    "front": "legFront",
+    "back": "legBack",
+    "hipRow": 24,
+    "kneeRow": 27,
+    "footRow": 31,
+    "hipFollow": 0.35
+  }
+}

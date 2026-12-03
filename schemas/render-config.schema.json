@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sprite-recompiler.local/schemas/render-config.schema.json",
+  "title": "RenderConfiguration",
+  "description": "Renderer selection, canvas padding, flip, subpixel sampling, and outline sealing options.",
+  "type": "object",
+  "required": ["schemaVersion", "renderer", "padding"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "renderer": {
+      "type": "string",
+      "enum": ["pixel", "highres-rgba", "mesh-deform"]
+    },
+    "padding": {
+      "type": "object",
+      "required": ["left", "right", "top", "bottom"],
+      "properties": {
+        "left": { "type": "integer", "minimum": 0 },
+        "right": { "type": "integer", "minimum": 0 },
+        "top": { "type": "integer", "minimum": 0 },
+        "bottom": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "flipX": { "type": "boolean", "default": false },
+    "subpixelSamples": { "type": "integer", "minimum": 1, "maximum": 8, "default": 4 },
+    "majorityThreshold": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.3 },
+    "displayScale": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+    "gifScale": { "type": "integer", "minimum": 1, "maximum": 16, "default": 4 },
+    "sheetLayout": {
+      "type": "string",
+      "enum": ["horizontal-strip", "grid"],
+      "default": "horizontal-strip"
+    }
+  }
+}

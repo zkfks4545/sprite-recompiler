@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sprite-recompiler.local/schemas/validation-report.schema.json",
+  "title": "ValidationReport",
+  "description": "Structured automated quality checks separated explicitly from human/visual inspection sign-off.",
+  "type": "object",
+  "required": ["schemaVersion", "targetId", "automatedStatus", "visualReviewStatus", "summary", "checks"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "targetId": { "type": "string" },
+    "automatedStatus": { "type": "string", "enum": ["pass", "warn", "fail"] },
+    "visualReviewStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+    "visualReviewNotes": { "type": "array", "items": { "type": "string" } },
+    "summary": {
+      "type": "object",
+      "required": ["totalChecks", "passed", "warnings", "errors"],
+      "properties": {
+        "totalChecks": { "type": "integer" },
+        "passed": { "type": "integer" },
+        "warnings": { "type": "integer" },
+        "errors": { "type": "integer" }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "category", "severity", "passed", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "category": { "type": "string" },
+          "severity": { "type": "string", "enum": ["info", "warn", "error"] },
+          "passed": { "type": "boolean" },
+          "clipName": { "type": "string" },
+          "frameIndex": { "type": "integer" },
+          "message": { "type": "string" },
+          "details": { "type": "object" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "template-quadruped",
+  "label": "Quadruped Character Rig Template",
+  "archetype": "quadruped",
+  "anchor": [16, 19],
+  "layerOrder": ["tail", "legBackFar", "legFrontFar", "body", "legBackNear", "legFrontNear", "head"],
+  "parts": {
+    "tail": { "id": "tail", "label": "Tail", "pivot": [25, 10], "groups": ["upper"] },
+    "legBackFar": { "id": "legBackFar", "label": "Back Far Leg", "pivot": [24, 14], "groups": ["legs"] },
+    "legFrontFar": { "id": "legFrontFar", "label": "Front Far Leg", "pivot": [14, 14], "groups": ["legs"] },
+    "body": { "id": "body", "label": "Torso", "pivot": [17, 11], "groups": ["upper"] },
+    "legBackNear": { "id": "legBackNear", "label": "Back Near Leg", "pivot": [20, 14], "groups": ["legs"] },
+    "legFrontNear": { "id": "legFrontNear", "label": "Front Near Leg", "pivot": [10, 14], "groups": ["legs"] },
+    "head": { "id": "head", "label": "Head", "pivot": [11, 9], "groups": ["upper"] }
+  },
+  "connections": [
+    { "fromPart": "body", "toPart": "head", "joint": [11, 9], "type": "hinge" },
+    { "fromPart": "body", "toPart": "tail", "joint": [25, 10], "type": "hinge" }
+  ]
+}

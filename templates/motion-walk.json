@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "template-motion-walk",
+  "clips": [
+    {
+      "name": "walk",
+      "label": "Walk (4-Frame Half-Side Stride)",
+      "loop": true,
+      "defaultFrameMs": 165,
+      "principles": ["timing-and-spacing", "overlapping-action"],
+      "frames": [
+        {
+          "events": ["footstep"],
+          "parts": { "@upper": { "dy": 1 } },
+          "stride": { "front": { "foot": -1, "lift": 0 }, "back": { "foot": 1, "lift": 0 } }
+        },
+        {
+          "parts": { "@upper": { "dy": 0 } },
+          "stride": { "front": { "foot": 1, "lift": 0 }, "back": { "foot": -1, "lift": 1 } }
+        },
+        {
+          "events": ["footstep"],
+          "parts": { "@upper": { "dy": 1 } },
+          "stride": { "front": { "foot": 3, "lift": 0 }, "back": { "foot": -3, "lift": 0 } }
+        },
+        {
+          "parts": { "@upper": { "dy": 0 } },
+          "stride": { "front": { "foot": 1, "lift": 1 }, "back": { "foot": -1, "lift": 0 } }
+        }
+      ]
+    }
+  ]
+}

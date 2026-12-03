@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sprite-recompiler.local/schemas/source-image.schema.json",
+  "title": "SourceImage",
+  "description": "Normalized source sprite representation: indexed palette + character grid or direct PNG reference.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "width", "height", "format"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "label": { "type": "string" },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "format": { "type": "string", "enum": ["indexed-grid", "rgba-png"] },
+    "facing": { "type": "string", "enum": ["left", "right", "front", "back", "neutral"], "default": "left" },
+    "sourcePath": { "type": "string" },
+    "palette": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" }
+    },
+    "rows": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "repairOutline": { "type": "string" },
+    "gridRestoration": {
+      "type": "object",
+      "properties": {
+        "cellSize": { "type": "number", "exclusiveMinimum": 0 },
+        "offsetX": { "type": "number" },
+        "offsetY": { "type": "number" },
+        "mergeDistance": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

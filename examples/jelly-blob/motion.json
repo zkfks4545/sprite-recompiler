@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "jelly-blob-motions",
+  "clips": [
+    {
+      "name": "idle",
+      "label": "Idle (Squash & Breathe)",
+      "loop": true,
+      "defaultFrameMs": 220,
+      "principles": ["squash-and-stretch", "slow-in-slow-out"],
+      "frames": [
+        { "parts": { "body": { "sx": 1, "sy": 1 }, "face": { "dy": 0 } } },
+        { "parts": { "body": { "sx": 1.05, "sy": 0.94 }, "face": { "dy": 1 } } },
+        { "parts": { "body": { "sx": 1.1, "sy": 0.88 }, "face": { "dy": 1 } } },
+        { "parts": { "body": { "sx": 1.04, "sy": 0.95 }, "face": { "dy": 0 } } }
+      ]
+    },
+    {
+      "name": "hop",
+      "label": "Move (Hop)",
+      "loop": true,
+      "defaultFrameMs": 140,
+      "principles": ["squash-and-stretch", "anticipation", "arcs"],
+      "frames": [
+        { "events": ["squash"], "parts": { "body": { "sx": 1.14, "sy": 0.82 }, "face": { "dy": 1 } } },
+        { "events": ["launch"], "parts": { "body": { "sx": 0.9, "sy": 1.14, "dy": -3 }, "face": { "dy": -4 } } },
+        { "parts": { "body": { "sx": 0.96, "sy": 1.05, "dy": -5 }, "face": { "dy": -5 } } },
+        { "events": ["land"], "parts": { "body": { "sx": 1.08, "sy": 0.9, "dy": 0 }, "face": { "dy": 1 } } }
+      ]
+    },
+    {
+      "name": "lunge",
+      "label": "Attack (Lunge)",
+      "loop": false,
+      "defaultFrameMs": 100,
+      "principles": ["anticipation", "exaggeration", "follow-through"],
+      "frames": [
+        { "events": ["windup"], "parts": { "body": { "sx": 1.1, "sy": 0.88, "dx": 1 }, "face": { "dx": 1, "dy": 1 } } },
+        { "parts": { "body": { "sx": 1.16, "sy": 0.82, "dx": 2 }, "face": { "dx": 2, "dy": 1 } } },
+        { "events": ["impact"], "parts": { "body": { "sx": 1.24, "sy": 0.86, "dx": -3 }, "face": { "dx": -3, "dy": 1 } } },
+        { "parts": { "body": { "sx": 1.12, "sy": 0.94, "dx": -2 }, "face": { "dx": -2, "dy": 0 } } },
+        { "events": ["recover"], "parts": { "body": { "sx": 1.02, "sy": 0.99, "dx": -1 }, "face": { "dx": -1, "dy": 0 } } }
+      ]
+    }
+  ]
+}

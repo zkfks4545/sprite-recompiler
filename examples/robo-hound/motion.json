@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "robo-hound-motions",
+  "clips": [
+    {
+      "name": "idle",
+      "label": "Idle (Alert)",
+      "loop": true,
+      "defaultFrameMs": 200,
+      "principles": ["timing-and-spacing", "overlapping-action"],
+      "frames": [
+        { "parts": { "@upper": { "dy": 0 }, "tail": { "rot": 0 } } },
+        { "parts": { "@upper": { "dy": 1 }, "tail": { "rot": 7 }, "head": { "rot": -2 } } },
+        { "parts": { "@upper": { "dy": 2 }, "tail": { "rot": 14 }, "head": { "rot": 0 } } },
+        { "parts": { "@upper": { "dy": 1 }, "tail": { "rot": 6 }, "head": { "rot": 2 } } }
+      ]
+    },
+    {
+      "name": "trot",
+      "label": "Trot (Quadruped Gait)",
+      "loop": true,
+      "defaultFrameMs": 135,
+      "principles": ["timing-and-spacing", "arcs", "overlapping-action"],
+      "frames": [
+        {
+          "events": ["footstep"],
+          "parts": {
+            "@upper": { "dy": 0 },
+            "tail": { "rot": -6 },
+            "head": { "rot": -2 },
+            "legFrontNear": { "rot": 14 },
+            "legBackFar": { "rot": 14 },
+            "legFrontFar": { "rot": -14 },
+            "legBackNear": { "rot": -14 }
+          }
+        },
+        {
+          "parts": {
+            "@upper": { "dy": 2 },
+            "tail": { "rot": 4 },
+            "head": { "rot": 1 },
+            "legFrontNear": { "rot": 3 },
+            "legBackFar": { "rot": 3 },
+            "legFrontFar": { "rot": -3 },
+            "legBackNear": { "rot": -3 }
+          }
+        },
+        {
+          "events": ["footstep"],
+          "parts": {
+            "@upper": { "dy": 0 },
+            "tail": { "rot": 10 },
+            "head": { "rot": -2 },
+            "legFrontNear": { "rot": -14 },
+            "legBackFar": { "rot": -14 },
+            "legFrontFar": { "rot": 14 },
+            "legBackNear": { "rot": 14 }
+          }
+        },
+        {
+          "parts": {
+            "@upper": { "dy": 2 },
+            "tail": { "rot": 2 },
+            "head": { "rot": 1 },
+            "legFrontNear": { "rot": -3 },
+            "legBackFar": { "rot": -3 },
+            "legFrontFar": { "rot": 3 },
+            "legBackNear": { "rot": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pounce",
+      "label": "Attack (Cyber Pounce)",
+      "loop": false,
+      "defaultFrameMs": 95,
+      "principles": ["anticipation", "squash-and-stretch", "arcs", "exaggeration", "smear-frames", "follow-through"],
+      "frames": [
+        {
+          "durationMs": 110,
+          "events": ["windup"],
+          "parts": {
+            "@upper": { "dx": 4, "dy": 5 },
+            "body": { "sx": 0.96, "sy": 0.94 },
+            "head": { "rot": 8 },
+            "tail": { "rot": -10 },
+            "legFrontNear": { "dx": 3, "dy": 3, "rot": -12 },
+            "legFrontFar": { "dx": 3, "dy": 3, "rot": -10 },
+            "legBackNear": { "dx": 3, "dy": 3, "rot": 14 },
+            "legBackFar": { "dx": 3, "dy": 3, "rot": 12 }
+          }
+        },
+        {
+          "durationMs": 130,
+          "parts": {
+            "@upper": { "dx": 7, "dy": 8 },
+            "body": { "sx": 0.92, "sy": 0.9 },
+            "head": { "rot": 14 },
+            "tail": { "rot": -18 },
+            "legFrontNear": { "dx": 5, "dy": 5, "rot": -18 },
+            "legFrontFar": { "dx": 5, "dy": 5, "rot": -16 },
+            "legBackNear": { "dx": 5, "dy": 5, "rot": 22 },
+            "legBackFar": { "dx": 5, "dy": 5, "rot": 18 }
+          },
+          "vfx": [
+            { "type": "burst", "cx": 49, "cy": 38, "radius": 6, "rays": 8, "color": "#ff9e2c", "coreColor": "#fff4b8", "layer": "front" },
+            { "type": "burst", "cx": 18, "cy": 21, "radius": 4, "rays": 4, "color": "#2ce8f5", "coreColor": "#ffffff", "layer": "front" }
+          ]
+        },
+        {
+          "durationMs": 65,
+          "events": ["impact"],
+          "parts": {
+            "@upper": { "dx": -10, "dy": -8 },
+            "body": { "rot": -8, "sx": 1.08, "sy": 0.94 },
+            "head": { "dx": -11, "dy": -10, "rot": -16 },
+            "tail": { "dx": -9, "dy": -7, "rot": 24 },
+            "legFrontNear": { "dx": -10, "dy": -7, "rot": 36 },
+            "legFrontFar": { "dx": -10, "dy": -7, "rot": 28 },
+            "legBackNear": { "dx": -10, "dy": -5, "rot": -32 },
+            "legBackFar": { "dx": -10, "dy": -5, "rot": -26 }
+          },
+          "vfx": [
+            {
+              "type": "slashArc",
+              "cx": 6,
+              "cy": 26,
+              "radiusX": 28,
+              "radiusY": 26,
+              "startDeg": -105,
+              "endDeg": -248,
+              "thickness": 8,
+              "color": "#2ce8f5",
+              "highlightColor": "#f0ffff",
+              "outlineColor": "#101424",
+              "layer": "front"
+            },
+            {
+              "type": "slashArc",
+              "cx": 12,
+              "cy": 32,
+              "radiusX": 24,
+              "radiusY": 22,
+              "startDeg": -115,
+              "endDeg": -238,
+              "thickness": 5,
+              "color": "#ff9e2c",
+              "highlightColor": "#fff4b8",
+              "outlineColor": "#101424",
+              "layer": "front"
+            },
+            {
+              "type": "speedLines",
+              "color": "#ff9e2c",
+              "layer": "behind",
+              "lines": [
+                { "x0": 62, "y0": 24, "x1": 84, "y1": 28 },
+                { "x0": 66, "y0": 38, "x1": 88, "y1": 42 },
+                { "x0": 58, "y0": 50, "x1": 82, "y1": 54 }
+              ]
+            }
+          ]
+        },
+        {
+          "durationMs": 85,
+          "parts": {
+            "@upper": { "dx": -13, "dy": -5 },
+            "body": { "rot": -4, "sx": 1.05, "sy": 0.96 },
+            "head": { "dx": -13, "dy": -6, "rot": -10 },
+            "tail": { "dx": -12, "dy": -4, "rot": 18 },
+            "legFrontNear": { "dx": -12, "dy": -4, "rot": 20 },
+            "legFrontFar": { "dx": -12, "dy": -4, "rot": 12 },
+            "legBackNear": { "dx": -13, "dy": -3, "rot": -20 },
+            "legBackFar": { "dx": -13, "dy": -3, "rot": -14 }
+          },
+          "vfx": [
+            {
+              "type": "slashArc",
+              "cx": 2,
+              "cy": 28,
+              "radiusX": 28,
+              "radiusY": 24,
+              "startDeg": -150,
+              "endDeg": -252,
+              "thickness": 5,
+              "color": "#7cf3ff",
+              "highlightColor": "#ffffff",
+              "outlineColor": "#101424",
+              "layer": "front"
+            },
+            { "type": "burst", "cx": -14, "cy": 26, "radius": 7, "rays": 8, "color": "#2ce8f5", "coreColor": "#ffffff", "layer": "front" }
+          ]
+        },
+        {
+          "durationMs": 95,
+          "parts": {
+            "@upper": { "dx": -6, "dy": 4 },
+            "body": { "sx": 1.05, "sy": 0.94 },
+            "head": { "rot": 6 },
+            "tail": { "rot": -6 },
+            "legFrontNear": { "dx": -5, "dy": 2, "rot": -8 },
+            "legFrontFar": { "dx": -5, "dy": 2, "rot": -6 },
+            "legBackNear": { "dx": -5, "dy": 2, "rot": 10 },
+            "legBackFar": { "dx": -5, "dy": 2, "rot": 8 }
+          }
+        },
+        {
+          "durationMs": 110,
+          "events": ["recover"],
+          "parts": {
+            "@upper": { "dx": -2, "dy": 1 },
+            "head": { "rot": 2 },
+            "tail": { "rot": 4 },
+            "legFrontNear": { "dx": -1, "dy": 0, "rot": -2 },
+            "legBackNear": { "dx": -1, "dy": 0, "rot": 2 }
+          }
+        }
+      ]
+    }
+  ]
+}

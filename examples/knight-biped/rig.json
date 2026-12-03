@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "knight-biped",
+  "label": "Sentinel Knight",
+  "archetype": "biped",
+  "anchor": [45, 84],
+  "layerOrder": ["plume", "cloak", "legBack", "legFront", "body", "armBack", "head", "weapon"],
+  "parts": {
+    "plume": { "id": "plume", "label": "Helmet Plume", "pivot": [54, 12], "groups": ["upper"] },
+    "cloak": { "id": "cloak", "label": "Crimson Cloak", "pivot": [61, 48], "groups": ["upper"] },
+    "legBack": { "id": "legBack", "label": "Back Leg", "pivot": [54, 69], "groups": ["legs"] },
+    "legFront": { "id": "legFront", "label": "Front Leg", "pivot": [38, 69], "groups": ["legs"] },
+    "body": { "id": "body", "label": "Armored Torso", "pivot": [45, 55], "groups": ["upper"] },
+    "armBack": { "id": "armBack", "label": "Back Arm", "pivot": [58, 43], "groups": ["upper"] },
+    "head": { "id": "head", "label": "Horned Helmet", "pivot": [44, 41], "groups": ["upper"] },
+    "weapon": {
+      "id": "weapon",
+      "label": "Broadsword & Hand",
+      "pivot": [25, 56],
+      "groups": ["upper"],
+      "constraints": { "minRot": -115, "maxRot": 80 }
+    }
+  },
+  "connections": [
+    { "fromPart": "body", "toPart": "head", "joint": [44, 41], "type": "hinge" },
+    { "fromPart": "head", "toPart": "plume", "joint": [54, 12], "type": "hinge" },
+    { "fromPart": "body", "toPart": "cloak", "joint": [61, 48], "type": "hinge" },
+    { "fromPart": "body", "toPart": "armBack", "joint": [58, 43], "type": "hinge" },
+    { "fromPart": "body", "toPart": "weapon", "joint": [25, 56], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legFront", "joint": [38, 69], "type": "hinge" },
+    { "fromPart": "body", "toPart": "legBack", "joint": [54, 69], "type": "hinge" }
+  ],
+  "shearLegs": {
+    "front": "legFront",
+    "back": "legBack",
+    "hipRow": 69,
+    "kneeRow": 75,
+    "footRow": 84,
+    "hipFollow": 0.35
+  },
+  "attachments": {
+    "bladeTip": { "part": "weapon", "point": [3, 20] }
+  }
+}

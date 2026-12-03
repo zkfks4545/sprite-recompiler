@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sprite-recompiler.local/schemas/part-definition.schema.json",
+  "title": "PartDefinitionSet",
+  "description": "Declarative part classification rules, hidden-region restoration ops, and decompiled part metadata.",
+  "type": "object",
+  "required": ["schemaVersion", "sourceId", "parts"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "sourceId": { "type": "string", "minLength": 1 },
+    "defaultPart": { "type": "string" },
+    "maskPath": { "type": "string" },
+    "maskColorMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "integer" },
+              "y": { "type": "integer" },
+              "w": { "type": "integer" },
+              "h": { "type": "integer" }
+            }
+          },
+          "centroid": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "pixelCount": { "type": "integer", "minimum": 0 },
+          "filledPixelCount": { "type": "integer", "minimum": 0 },
+          "imagePath": { "type": "string" }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["part", "match"],
+        "properties": {
+          "part": { "type": "string" },
+          "comment": { "type": "string" },
+          "match": { "type": "object" },
+          "exclude": {
+            "type": "array",
+            "items": { "type": "object" }
+          }
+        }
+      }
+    },
+    "fillOperations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["fillRect", "paintPixels", "copyPart", "overlapRows", "fillFromNeighbor", "fillBehindOwner"]
+          }
+        }
+      }
+    },
+    "extendHidden": {
+      "type": "object",
+      "required": ["depth", "outline"],
+      "properties": {
+        "depth": { "type": "integer", "minimum": 1 },
+        "outline": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sprite-recompiler.local/schemas/rig-definition.schema.json",
+  "title": "RigDefinition",
+  "description": "Character-agnostic and engine-agnostic 2D part rig definition with extensible hierarchy/constraint slots.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "archetype", "layerOrder", "parts"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "label": { "type": "string" },
+    "archetype": {
+      "type": "string",
+      "enum": ["biped", "quadruped", "amorphous", "winged", "mechanical", "custom"]
+    },
+    "anchor": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "layerOrder": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "pivot"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "pivot": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "parentId": { "type": ["string", "null"] },
+          "groups": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "baseTransform": {
+            "type": "object",
+            "properties": {
+              "dx": { "type": "number" },
+              "dy": { "type": "number" },
+              "rot": { "type": "number" },
+              "sx": { "type": "number" },
+              "sy": { "type": "number" }
+            }
+          },
+          "constraints": {
+            "type": "object",
+            "properties": {
+              "minRot": { "type": "number" },
+              "maxRot": { "type": "number" },
+              "minScaleX": { "type": "number" },
+              "maxScaleX": { "type": "number" },
+              "minScaleY": { "type": "number" },
+              "maxScaleY": { "type": "number" },
+              "minDx": { "type": "number" },
+              "maxDx": { "type": "number" },
+              "minDy": { "type": "number" },
+              "maxDy": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fromPart", "toPart", "joint"],
+        "properties": {
+          "fromPart": { "type": "string" },
+          "toPart": { "type": "string" },
+          "joint": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "type": { "type": "string", "enum": ["hinge", "rigid", "stretch", "socket"] }
+        }
+      }
+    },
+    "shearLegs": {
+      "type": "object",
+      "properties": {
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "hipRow": { "type": "number" },
+        "kneeRow": { "type": "number" },
+        "footRow": { "type": "number" },
+        "hipFollow": { "type": "number" }
+      }
+    },
+    "strideHide": {
+      "type": "object",
+      "properties": {
+        "part": { "type": "string" },
+        "fromRow": { "type": "number" }
+      }
+    },
+    "attachments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["part", "point"],
+        "properties": {
+          "part": { "type": "string" },
+          "point": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "glow": {
+      "type": "object",
+      "properties": {
+        "part": { "type": "string" },
+        "colors": { "type": "array", "items": { "type": "string" } },
+        "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "sparkleColor": { "type": "string" }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Reserved slots for future hierarchical FK/IK skeleton and mesh deformation bindings."
+    }
+  }
+}

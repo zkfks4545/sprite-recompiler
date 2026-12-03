@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sprite-recompiler.local/schemas/motion-definition.schema.json",
+  "title": "MotionDefinition",
+  "description": "Decoupled animation clip definitions targeting part IDs or semantic rig groups.",
+  "type": "object",
+  "required": ["schemaVersion", "clips"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "id": { "type": "string" },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "loop", "defaultFrameMs", "frames"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "loop": { "type": "boolean" },
+          "defaultFrameMs": { "type": "integer", "minimum": 10 },
+          "easing": { "type": "string" },
+          "principles": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "frames": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["parts"],
+              "properties": {
+                "durationMs": { "type": "integer", "minimum": 10 },
+                "events": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "glow": { "type": "number", "minimum": 0, "maximum": 1 },
+                "vfx": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["type", "color"],
+                    "properties": {
+                      "type": { "type": "string", "enum": ["slashArc", "burst", "speedLines"] },
+                      "color": { "type": "string" },
+                      "layer": { "type": "string", "enum": ["behind", "front"] }
+                    }
+                  }
+                },
+                "stride": {
+                  "type": "object",
+                  "properties": {
+                    "front": {
+                      "type": "object",
+                      "required": ["foot"],
+                      "properties": {
+                        "foot": { "type": "number" },
+                        "lift": { "type": "number" }
+                      }
+                    },
+                    "back": {
+                      "type": "object",
+                      "required": ["foot"],
+                      "properties": {
+                        "foot": { "type": "number" },
+                        "lift": { "type": "number" }
+                      }
+                    }
+                  }
+                },
+                "parts": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "dx": { "type": "number" },
+                      "dy": { "type": "number" },
+                      "rot": { "type": "number" },
+                      "sx": { "type": "number" },
+                      "sy": { "type": "number" },
+                      "solidColor": { "type": "string" },
+                      "visible": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

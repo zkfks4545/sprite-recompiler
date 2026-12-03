@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "template-amorphous",
+  "label": "Amorphous / Blob Character Rig Template",
+  "archetype": "amorphous",
+  "anchor": [10, 15],
+  "layerOrder": ["body", "face"],
+  "parts": {
+    "body": { "id": "body", "label": "Body Mass", "pivot": [10, 15], "groups": ["core"] },
+    "face": { "id": "face", "label": "Face / Eyes (Unscaled Overlay)", "pivot": [10, 15], "groups": ["overlay"] }
+  },
+  "connections": [
+    { "fromPart": "body", "toPart": "face", "joint": [10, 8], "type": "socket" }
+  ]
+}

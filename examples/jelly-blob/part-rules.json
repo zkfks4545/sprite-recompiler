@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "jelly-blob",
+  "defaultPart": "body",
+  "parts": [
+    { "id": "body", "label": "Jelly Body", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 },
+    { "id": "face", "label": "Eyes & Gloss", "bounds": null, "centroid": null, "pixelCount": 0, "filledPixelCount": 0 }
+  ],
+  "rules": [
+    { "part": "face", "comment": "Left eye", "match": { "type": "rect", "xMin": 5, "xMax": 6, "yMin": 6, "yMax": 8 } },
+    { "part": "face", "comment": "Right eye", "match": { "type": "rect", "xMin": 11, "xMax": 12, "yMin": 6, "yMax": 8 } },
+    { "part": "face", "comment": "Top-left specular gloss", "match": { "type": "rect", "xMin": 5, "xMax": 6, "yMin": 3, "yMax": 4 } },
+    { "part": "body", "comment": "Main gel body", "match": { "type": "all" } }
+  ],
+  "fillOperations": [
+    { "type": "fillBehindOwner", "part": "body", "ownerPart": "face", "color": "palette:1" }
+  ]
+}

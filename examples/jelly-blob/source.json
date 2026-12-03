@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "jelly-blob",
+  "label": "Emerald Jelly Blob (20x16)",
+  "width": 20,
+  "height": 16,
+  "format": "indexed-grid",
+  "facing": "left",
+  "repairOutline": "#14241e",
+  "palette": [
+    "#14241e",
+    "#38b764",
+    "#a7f070",
+    "#257179",
+    "#f4f4f4",
+    "#181425"
+  ],
+  "rows": [
+    "....................",
+    "......aaaaaaaa......",
+    "....aabbbbbbbbaa....",
+    "...abbccbbbbbbbba...",
+    "..abbccbbbbbbbbbba..",
+    "..abbbbbbbbbbbbbba..",
+    ".abbbffbbbbffbbbbba.",
+    ".abbbfebbbbfebbbbba.",
+    ".abbbffbbbbffbbbbba.",
+    ".abbbbbbbbbbbbbbbba.",
+    ".abbbbbbbbbbbbbbbba.",
+    ".addbbbbbbbbbbbbdda.",
+    ".addddbbbbbbbbdddda.",
+    "..adddddddddddddda..",
+    "...aaaaaaaaaaaaaa...",
+    "...................."
+  ]
+}

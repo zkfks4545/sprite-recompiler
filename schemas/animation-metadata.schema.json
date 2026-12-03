@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sprite-recompiler.local/schemas/animation-metadata.schema.json",
+  "title": "AnimationMetadata",
+  "description": "Engine-agnostic sprite sheet and clip metadata exported by Sprite Recompiler.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "frameWidth", "frameHeight", "totalFrames", "anchor", "clips"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "id": { "type": "string" },
+    "label": { "type": "string" },
+    "renderer": { "type": "string" },
+    "frameWidth": { "type": "integer", "minimum": 1 },
+    "frameHeight": { "type": "integer", "minimum": 1 },
+    "totalFrames": { "type": "integer", "minimum": 1 },
+    "sheetWidth": { "type": "integer", "minimum": 1 },
+    "sheetHeight": { "type": "integer", "minimum": 1 },
+    "flipX": { "type": "boolean" },
+    "displayScale": { "type": "number" },
+    "anchor": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "loop", "frames", "durationsMs"],
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "loop": { "type": "boolean" },
+          "frames": { "type": "array", "items": { "type": "integer" } },
+          "durationsMs": { "type": "array", "items": { "type": "integer" } },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["frameIndex", "name"],
+              "properties": {
+                "frameIndex": { "type": "integer" },
+                "name": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "attachments": {
+      "type": "object"
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "sheet": { "type": "string" },
+        "frames": { "type": "array", "items": { "type": "string" } },
+        "gifs": { "type": "object", "additionalProperties": { "type": "string" } },
+        "parts": { "type": "object", "additionalProperties": { "type": "string" } },
+        "rig": { "type": "string" },
+        "motion": { "type": "string" },
+        "validation": { "type": "string" }
+      }
+    }
+  }
+}

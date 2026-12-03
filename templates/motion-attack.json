@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "template-motion-attack",
+  "clips": [
+    {
+      "name": "attack",
+      "label": "Attack (Anticipation + Strike + Follow-Through)",
+      "loop": false,
+      "defaultFrameMs": 105,
+      "principles": ["anticipation", "arcs", "follow-through"],
+      "frames": [
+        { "events": ["windup"], "parts": { "@upper": { "dx": 1, "dy": 0 }, "weapon": { "rot": 14 } } },
+        { "parts": { "@upper": { "dx": 1, "dy": 0 }, "weapon": { "rot": 26 } } },
+        { "events": ["impact"], "parts": { "@upper": { "dx": -1, "dy": 1 }, "weapon": { "rot": -18 } } },
+        { "parts": { "@upper": { "dx": -1, "dy": 1 }, "weapon": { "rot": -26 } } },
+        { "events": ["recover"], "parts": { "@upper": { "dx": 0, "dy": 0 }, "weapon": { "rot": -10 } } }
+      ]
+    }
+  ]
+}
